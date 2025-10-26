@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список ответов</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+        .header {
+            background-color: #1976D2;
+            color: white;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 {
+            font-size: 24px;
+        }
+        .header .user-info {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .nav {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0;
+        }
+        .nav a {
+            padding: 15px 25px;
+            text-decoration: none;
+            color: #333;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .nav a:hover {
+            background-color: #f5f5f5;
+            border-bottom-color: #1976D2;
+        }
+        .nav a.active {
+            border-bottom-color: #1976D2;
+            color: #1976D2;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #1976D2;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+        table th {
+            background-color: #f5f5f5;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+            color: #555;
+            border-bottom: 2px solid #ddd;
+            white-space: nowrap;
+        }
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        table tr:hover {
+            background-color: #f9f9f9;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .badge.before {
+            background-color: #FFE0B2;
+            color: #E65100;
+        }
+        .badge.after {
+            background-color: #C8E6C9;
+            color: #1B5E20;
+        }
+        .score {
+            font-weight: bold;
+        }
+        .score.good {
+            color: #4CAF50;
+        }
+        .score.normal {
+            color: #FF9800;
+        }
+        .score.bad {
+            color: #F44336;
+        }
+        .logout-btn {
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+            padding: 8px 16px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .logout-btn:hover {
+            background-color: rgba(255,255,255,0.3);
+        }
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        /* Медиа-запросы для адаптации */
+
+        /* Планшеты и экраны среднего размера (до 1024px) */
+        @media (max-width: 1024px) {
+            .header h1 {
+                font-size: 20px;
+                text-align: center;
+                width: 100%;
+            }
+            .header-content {
+                padding: 0 15px;
+                justify-content: space-between;
+            }
+            .header .user-info {
+                width: 100%;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .header .user-info span {
+                margin-left: 10px;
+            }
+            .logout-btn {
+                padding: 10px 20px; /* Крупнее */
+                font-size: 15px; /* Крупнее */
+                margin-right: 10px;
+            }
+            .nav-content {
+                justify-content: center;
+            }
+            .nav a {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+            .container {
+                padding: 0 15px;
+            }
+            .section {
+                padding: 32px; /* Крупнее исходного, между admin_dashboard (30px) и participants_list (35px) */
+                max-width: 825px; /* Между admin_dashboard (800px) и participants_list (850px) */
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .section h2 {
+                font-size: 18px;
+                text-align: center;
+                border-bottom: 1.25px solid #1976D2; /* Тоньше admin_dashboard (1.5px), толще participants_list (1px) */
+            }
+            table th, table td {
+                padding: 10px;
+                font-size: 14px;
+            }
+            .badge {
+                font-size: 11px;
+            }
+            .no-data {
+                padding: 30px;
+                font-size: 14px;
+            }
+        }
+
+        /* Мобильные устройства (до 768px) */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            .header h1 {
+                font-size: 18px;
+                text-align: center;
+            }
+            .header .user-info {
+                width: 100%;
+                justify-content: space-between;
+                padding: 0 10px;
+            }
+            .header .user-info span {
+                margin-left: 10px;
+            }
+            .logout-btn {
+                padding: 10px 20px; /* Крупнее */
+                font-size: 14px; /* Крупнее */
+                margin-right: 10px;
+            }
+            .nav-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            .nav a {
+                width: 100%;
+                text-align: center;
+                padding: 12px;
+                font-size: 14px;
+                border-bottom: 1px solid #eee;
+            }
+            .nav a:last-child {
+                border-bottom: none;
+            }
+            .container {
+                padding: 0 10px;
+            }
+            .section {
+                padding: 32px; /* Крупнее исходного, между admin_dashboard (30px) и participants_list (35px) */
+                max-width: 375px; /* Между admin_dashboard (350px) и participants_list (400px) */
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .section h2 {
+                font-size: 16px;
+                text-align: center;
+                border-bottom: 1.25px solid #1976D2;
+            }
+            table {
+                font-size: 12px;
+                min-width: 800px;
+            }
+            table th, table td {
+                padding: 8px;
+            }
+            .badge {
+                font-size: 10px;
+            }
+            .no-data {
+                font-size: 12px;
+                padding: 20px;
+            }
+        }
+
+        /* Очень маленькие экраны (до 480px) */
+        @media (max-width: 480px) {
+            .header {
+                padding: 15px;
+            }
+            .header h1 {
+                font-size: 16px;
+                text-align: center;
+            }
+            .header .user-info span {
+                margin-left: 5px;
+            }
+            .logout-btn {
+                padding: 8px 16px; /* Чуть меньше, но крупнее исходного */
+                font-size: 13px;
+                margin-right: 5px;
+            }
+            .container {
+                margin: 15px auto;
+                padding: 0 10px;
+            }
+            .section {
+                padding: 22px; /* Крупнее исходного, между admin_dashboard (20px) и participants_list (25px) */
+                max-width: 325px; /* Между admin_dashboard (300px) и participants_list (350px) */
+            }
+            .section h2 {
+                font-size: 14px;
+                text-align: center;
+                border-bottom: 1.25px solid #1976D2;
+            }
+            table th, table td {
+                font-size: 10px;
+                padding: 6px;
+            }
+            .badge {
+                font-size: 9px;
+            }
+            .no-data {
+                padding: 20px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>🎯 Панель администратора - Опрос САН</h1>
+            <div class="user-info">
+                <span>👤 {{ request.user.username }}</span>
+                <a href="{% url 'logout' %}" class="logout-btn">Выход</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <div class="nav-content">
+            <a href="{% url 'admin_dashboard' %}">📊 Главная</a>
+            <a href="{% url 'participants_list' %}">👥 Участники</a>
+            <a href="{% url 'responses_list' %}" class="active">📝 Ответы</a>
+            <a href="{% url 'report' %}">📈 Графики и отчеты</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="section">
+            <h2>Все ответы опроса ({{ responses|length }})</h2>
+            {% if responses %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Участник</th>
+                        <th>Пол/Возраст</th>
+                        <th>Фаза</th>
+                        <th>Самочувствие</th>
+                        <th>Активность</th>
+                        <th>Настроение</th>
+                        <th>Общий балл</th>
+                        <th>Дата/Время</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for response in responses %}
+                    <tr>
+                        <td><strong>{{ response.id }}</strong></td>
+                        <td>{{ response.participant.name }}</td>
+                        <td>{{ response.participant.get_gender_display }} / {{ response.participant.age }} лет</td>
+                        <td>
+                            <span class="badge {{ response.phase }}">
+                                {% if response.phase == 'before' %}До{% else %}После{% endif %}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="score {% if response.wellbeing_score > 5.0 %}good{% elif response.wellbeing_score >= 4.0 %}normal{% else %}bad{% endif %}">
+                                {{ response.wellbeing_score|floatformat:2 }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="score {% if response.activity_score > 5.0 %}good{% elif response.activity_score >= 4.0 %}normal{% else %}bad{% endif %}">
+                                {{ response.activity_score|floatformat:2 }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="score {% if response.mood_score > 5.0 %}good{% elif response.mood_score >= 4.0 %}normal{% else %}bad{% endif %}">
+                                {{ response.mood_score|floatformat:2 }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="score {% if response.overall_score > 5.0 %}good{% elif response.overall_score >= 4.0 %}normal{% else %}bad{% endif %}">
+                                {{ response.overall_score|floatformat:2 }}
+                            </span>
+                        </td>
+                        <td>{{ response.timestamp|date:"d.m.Y H:i" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="no-data">
+                Пока нет ответов
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

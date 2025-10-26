@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в систему</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 450px;
+            margin: 60px auto; /* Исходный отступ */
+            padding: 20px; /* Исходный padding */
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            background-color: white;
+            padding: 40px; /* Исходный padding */
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px; /* Исходное значение */
+        }
+
+        .messages {
+            margin-bottom: 20px; /* Исходное значение */
+        }
+
+        .message {
+            padding: 12px; /* Исходное значение */
+            border-radius: 5px;
+            margin-bottom: 10px; /* Исходное значение */
+        }
+
+        .message.success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .message.error {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        form p {
+            margin-bottom: 20px; /* Исходное значение */
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 5px; /* Исходное значение */
+            color: #555;
+            font-weight: bold;
+        }
+
+        form input[type="text"],
+        form input[type="password"] {
+            width: 100%;
+            padding: 12px; /* Исходное значение */
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px; /* Исходное значение */
+            box-sizing: border-box;
+        }
+
+        form input:focus {
+            outline: none;
+            border-color: #2196F3;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 14px; /* Исходное значение */
+            font-size: 16px; /* Исходное значение */
+            font-weight: bold;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px; /* Исходное значение */
+        }
+
+        button[type="submit"]:hover {
+            background-color: #1976D2;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 20px; /* Исходное значение */
+            color: #666;
+        }
+
+        .register-link a {
+            color: #2196F3;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        ul.errorlist {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0; /* Исходное значение */
+        }
+
+        ul.errorlist li {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 10px; /* Исходное значение */
+            border-radius: 5px;
+        }
+
+        /* Медиа-запросы - ТОЛЬКО ШРИФТЫ */
+        @media (max-width: 900px) {
+            h2 {
+                font-size: 1.3rem; /* Только шрифт уменьшен */
+            }
+
+            .message {
+                font-size: 0.9rem; /* Только шрифт */
+            }
+
+            form label {
+                font-size: 0.9rem; /* Только шрифт */
+            }
+
+            form input[type="text"],
+            form input[type="password"] {
+                font-size: 13px; /* Только шрифт */
+            }
+
+            button[type="submit"] {
+                font-size: 15px; /* Только шрифт */
+            }
+
+            .register-link {
+                font-size: 0.9rem; /* Только шрифт */
+            }
+
+            ul.errorlist li {
+                font-size: 0.9rem; /* Только шрифт */
+            }
+        }
+
+        @media (max-width: 600px) {
+            h2 {
+                font-size: 1.2rem; /* Только шрифт */
+            }
+
+            .message {
+                font-size: 0.85rem; /* Только шрифт */
+            }
+
+            form label {
+                font-size: 0.85rem; /* Только шрифт */
+            }
+
+            form input[type="text"],
+            form input[type="password"] {
+                font-size: 12px; /* Только шрифт */
+            }
+
+            button[type="submit"] {
+                font-size: 14px; /* Только шрифт */
+            }
+
+            .register-link {
+                font-size: 0.85rem; /* Только шрифт */
+            }
+
+            ul.errorlist li {
+                font-size: 0.85rem; /* Только шрифт */
+            }
+        }
+
+        @media (max-width: 400px) {
+            h2 {
+                font-size: 1.1rem; /* Только шрифт */
+            }
+
+            .message,
+            form label,
+            form input[type="text"],
+            form input[type="password"],
+            button[type="submit"],
+            .register-link,
+            ul.errorlist li {
+                font-size: 0.8rem; /* Только шрифт для всех */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🔐 Вход в систему</h2>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if form.errors %}
+            <div class="message error" role="alert">
+                ❌ Неверное имя пользователя или пароль. Пожалуйста, попробуйте снова.
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" aria-label="Войти в систему">Войти</button>
+        </form>
+
+        <p class="register-link">
+            Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a>
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль участника</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .welcome-text {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .info-section {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196F3;
+        }
+        .current-data {
+            margin-bottom: 20px;
+        }
+        .current-data ul {
+            list-style: none;
+            padding: 0;
+        }
+        .current-data li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .current-data li:last-child {
+            border-bottom: none;
+        }
+        .current-data strong {
+            display: inline-block;
+            width: 150px;
+            color: #555;
+        }
+        .form-section {
+            margin-top: 30px;
+        }
+        .form-section h2 {
+            color: #333;
+            border-bottom: 2px solid #2196F3;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        form p {
+            margin-bottom: 15px;
+        }
+        form label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+        form input[type="text"],
+        form input[type="date"],
+        form select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        form input:focus,
+        form select:focus {
+            outline: none;
+            border-color: #2196F3;
+        }
+        .button-group {
+            margin-top: 30px;
+            display: flex;
+            gap: 10px;
+        }
+        button[type="submit"] {
+            flex: 1;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        .skip-link {
+            flex: 1;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+        .skip-link:hover {
+            background-color: #1976D2;
+        }
+        .logout-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #999;
+            text-decoration: none;
+        }
+        .logout-link:hover {
+            color: #666;
+            text-decoration: underline;
+        }
+
+        /* Медиа-запросы для адаптации */
+
+        /* Планшеты и экраны среднего размера (до 1024px) */
+        @media (max-width: 1024px) {
+            body {
+                padding: 15px;
+            }
+            .container {
+                padding: 32px; /* Крупнее исходного, между admin_dashboard (30px) и participants_list (35px) */
+                max-width: 825px; /* Между admin_dashboard (800px) и participants_list (850px) */
+                margin-left: auto;
+                margin-right: auto;
+            }
+            h1 {
+                font-size: 20px;
+                text-align: center;
+            }
+            .welcome-text {
+                font-size: 14px;
+                text-align: center;
+            }
+            .info-section {
+                padding: 12px;
+            }
+            .current-data strong {
+                width: 120px; /* Уменьшено для адаптации, структура в одну строку */
+                font-size: 15px; /* Крупнее для читаемости */
+            }
+            .current-data li {
+                padding: 6px 0;
+                font-size: 15px; /* Крупнее для читаемости */
+            }
+            .form-section {
+                margin-top: 20px;
+            }
+            .form-section h2 {
+                font-size: 18px;
+                text-align: center;
+                border-bottom: 1.25px solid #2196F3; /* Тоньше admin_dashboard (1.5px), толще participants_list (1px) */
+            }
+            form input[type="text"],
+            form input[type="date"],
+            form select {
+                padding: 8px;
+                font-size: 13px;
+            }
+            .button-group {
+                flex-direction: column;
+                gap: 8px;
+            }
+            button[type="submit"],
+            .skip-link {
+                padding: 12px;
+                font-size: 14px;
+            }
+            .logout-link {
+                font-size: 14px;
+                margin: 15px auto 0; /* Явное центрирование */
+                padding: 10px 20px; /* Крупнее исходного */
+                display: block; /* Для центрирования */
+                text-align: center;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+                background-color: #f5f5f5;
+                width: fit-content;
+            }
+            .logout-link:hover {
+                background-color: #e0e0e0;
+            }
+        }
+
+        /* Мобильные устройства (до 768px) */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+                margin: 20px auto;
+            }
+            .container {
+                padding: 32px; /* Крупнее исходного, между admin_dashboard (30px) и participants_list (35px) */
+                max-width: 375px; /* Между admin_dashboard (350px) и participants_list (400px) */
+            }
+            h1 {
+                font-size: 18px;
+                text-align: center;
+            }
+            .welcome-text {
+                font-size: 12px;
+                text-align: center;
+            }
+            .info-section {
+                padding: 10px;
+            }
+            .current-data strong {
+                width: 100px; /* Еще меньше для маленьких экранов */
+                font-size: 13px; /* Крупнее для читаемости */
+            }
+            .current-data li {
+                font-size: 13px; /* Крупнее для читаемости */
+                padding: 5px 0;
+            }
+            .form-section h2 {
+                font-size: 16px;
+                text-align: center;
+                border-bottom: 1.25px solid #2196F3;
+            }
+            form input[type="text"],
+            form input[type="date"],
+            form select {
+                padding: 7px;
+                font-size: 12px;
+            }
+            .button-group {
+                gap: 6px;
+            }
+            button[type="submit"],
+            .skip-link {
+                padding: 10px;
+                font-size: 13px;
+            }
+            .logout-link {
+                font-size: 13px;
+                padding: 10px 20px;
+                margin: 10px auto 0; /* Явное центрирование */
+                display: block;
+                text-align: center;
+                width: fit-content;
+            }
+        }
+
+        /* Очень маленькие экраны (до 480px) */
+        @media (max-width: 480px) {
+            body {
+                padding: 8px;
+                margin: 15px auto;
+            }
+            .container {
+                padding: 22px; /* Крупнее исходного, между admin_dashboard (20px) и participants_list (25px) */
+                max-width: 325px; /* Между admin_dashboard (300px) и participants_list (350px) */
+            }
+            h1 {
+                font-size: 16px;
+                text-align: center;
+            }
+            .welcome-text {
+                font-size: 10px;
+                text-align: center;
+            }
+            .info-section {
+                padding: 8px;
+            }
+            .current-data strong {
+                width: 90px; /* Еще меньше для очень маленьких экранов */
+                font-size: 12px; /* Крупнее для читаемости */
+            }
+            .current-data li {
+                font-size: 12px; /* Крупнее для читаемости */
+                padding: 4px 0;
+            }
+            .form-section h2 {
+                font-size: 14px;
+                text-align: center;
+                border-bottom: 1.25px solid #2196F3;
+            }
+            form input[type="text"],
+            form input[type="date"],
+            form select {
+                padding: 6px;
+                font-size: 11px;
+            }
+            .button-group {
+                gap: 5px;
+            }
+            button[type="submit"],
+            .skip-link {
+                padding: 8px;
+                font-size: 12px;
+            }
+            .logout-link {
+                font-size: 12px;
+                padding: 8px 16px;
+                margin: 8px auto 0; /* Явное центрирование */
+                display: block;
+                text-align: center;
+                width: fit-content;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Добро пожаловать!</h1>
+        <p class="welcome-text">Пожалуйста, проверьте или отредактируйте свои данные перед началом тестирования</p>
+
+        <div class="info-section">
+            <strong>📋 Текущие данные участника:</strong>
+            <div class="current-data">
+                <ul>
+                    <li><strong>Имя:</strong> {{ participant.name }}</li>
+                    <li><strong>Пол:</strong> {{ participant.get_gender_display }}</li>
+                    <li><strong>Дата рождения:</strong> {{ participant.birth_date|date:"d.m.Y" }}</li>
+                    <li><strong>Возраст:</strong> {{ participant.age }} лет</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>Редактирование данных</h2>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <div class="button-group">
+                    <button type="submit">💾 Сохранить и перейти к тесту</button>
+                    <a href="{% url 'take_survey' participant.id %}" class="skip-link">▶️ Перейти к тесту без изменений</a>
+                </div>
+            </form>
+        </div>
+
+        <a href="{% url 'logout' %}" class="logout-link">Выход</a>
+    </div>
+</body>
+</html>
